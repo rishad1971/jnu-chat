@@ -172,7 +172,25 @@ sock.on('matched', () => {
   $('status').textContent = 'অচেনা একজন';
   add('তোমার ব্যাচের একজনের সাথে কানেক্ট হয়েছে। হাই বলো!', 'sys'); setInput(true);
 });
-sock.on('msg', t => { add(t, 'm them'); $('typing').classList.remove('on'); });
+let unseen = false;
+function clearSeen() { document.querySelectorAll('.seen').forEach(e => e.remove()); }
+function showSeen() {
+  clearSeen();
+  const last = $('log').lastElementChild;
+  if (!last || !last.classList.contains('me')) return;
+  const d = document.createElement('div');
+  d.className = 'seen'; d.textContent = 'দেখেছে';
+  $('log').appendChild(d);
+  $('log').scrollTop = $('log').scrollHeight;
+}
+sock.on('msg', t => {
+  add(t, 'm them'); $('typing').classList.remove('on'); clearSeen();
+  if (document.visibilityState === 'visible') sock.emit('seen'); else unseen = true;
+});
+sock.on('seen', showSeen);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && unseen && connected) { unseen = false; sock.emit('seen'); }
+});
 sock.on('typing', v => $('typing').classList.toggle('on', !!v));
 sock.on('ended', () => {
   connected = false; setInput(false); $('typing').classList.remove('on');
