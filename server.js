@@ -75,7 +75,10 @@ io.on('connection', s => {
     const p = partner.get(s.id);
     if (p) io.to(p).emit('typing', !!v);
   });
-
+s.on('seen', () => {
+    const p = partner.get(s.id);
+    if (p) io.to(p).emit('seen');
+  });
   s.on('report', () => {
     const p = partner.get(s.id);
     const other = p && io.sockets.sockets.get(p);
