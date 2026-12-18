@@ -169,8 +169,8 @@ $('t').oninput = () => {
 sock.on('waiting', () => { connected = false; });
 sock.on('matched', () => {
   connected = true; searching(false); $('log').innerHTML = '';
-  $('status').textContent = 'অচেনা একজন';
-  add('তোমার ব্যাচের একজনের সাথে কানেক্ট হয়েছে। হাই বলো!', 'sys'); setInput(true);
+  $('status').textContent = 'Your JNU Stranger';
+  add('তোমার ব্যাচের একজনের সাথে কানেক্ট হয়েছে। Say Hi!', 'sys'); setInput(true);
 });
 let unseen = false;
 function clearSeen() { document.querySelectorAll('.seen').forEach(e => e.remove()); }
