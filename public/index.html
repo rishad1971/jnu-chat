@@ -158,7 +158,7 @@ $('f').onsubmit = e => {
   e.preventDefault();
   const v = $('t').value.trim();
   if (!v || !connected) return;
-  sock.emit('msg', v); add(v, 'm me'); $('t').value = ''; sock.emit('typing', false);
+  sock.emit('msg', v); clearSeen(); add(v, 'm me'); $('t').value = ''; sock.emit('typing', false);
 };
 $('t').oninput = () => {
   if (!connected) return;
