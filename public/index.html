@@ -18,16 +18,11 @@ button:active:not(:disabled){transform:scale(.94)}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .45s var(--e),transform .45s var(--e),visibility 0s .45s}
 .screen.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--e),transform .45s var(--e)}
 .home{background:linear-gradient(180deg,var(--night) 0%,var(--river) 100%);color:#fff;overflow-y:auto;padding:calc(34px + env(safe-area-inset-top,0px)) 24px 190px}
-.uni{font-size:.9rem;color:var(--gold);letter-spacing:.02em}
+.uni{font-size:1rem;font-weight:500;color:var(--gold);letter-spacing:.02em}
 .home h1{font-family:'Tiro Bangla','Hind Siliguri',serif;font-weight:400;font-size:2.7rem;line-height:1.2;margin:8px 0 12px;max-width:11ch}
 .lead{opacity:.82;line-height:1.55;max-width:32ch}
-.pick{margin:26px 0 10px;font-weight:500}
-.grid{display:flex;gap:14px}
-.chip{width:84px;height:96px;border-radius:42px 42px 16px 16px;background:rgba(255,255,255,.08);color:#fff;font-size:1.9rem;font-weight:500;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
-.chip.sel{background:var(--gold);color:#2a1d03;box-shadow:0 6px 18px rgba(243,182,58,.4);transform:translateY(-3px)}
-.go{margin-top:22px;background:var(--brick);color:#fff;font-weight:700;font-size:1.1rem;padding:15px 26px;border-radius:16px;box-shadow:0 8px 20px rgba(184,69,43,.45)}
-.go:disabled{opacity:.4;box-shadow:none}
-.fine{font-size:.8rem;opacity:.55;margin-top:18px;max-width:34ch;line-height:1.5}
+.go{margin-top:28px;background:var(--brick);color:#fff;font-weight:700;font-size:1.1rem;padding:15px 26px;border-radius:16px;box-shadow:0 8px 20px rgba(184,69,43,.45)}
+.fine{font-size:.82rem;opacity:.7;margin-top:18px;max-width:34ch;line-height:1.55}
 .sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:170px;pointer-events:none}
 .boat{animation:bob 4.5s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes bob{50%{transform:translateY(3px) rotate(-1.2deg)}}
@@ -36,7 +31,7 @@ header{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:cal
 .back{background:none;color:#fff;font-size:1.4rem;width:34px;height:34px;border-radius:50%}
 .st{flex:1;min-width:0;font-weight:500;line-height:1.25}
 .st small{display:block;font-weight:400;opacity:.7;font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hb{background:rgba(255,255,255,.14);color:#fff;padding:8px 12px;border-radius:12px;font-size:.88rem}
+.hb{background:rgba(255,255,255,.14);color:#fff;padding:8px 12px;border-radius:12px;font-size:.85rem;white-space:nowrap}
 .hb.warn{background:rgba(184,69,43,.95)}
 .body{flex:1;position:relative;min-height:0}
 #log{position:absolute;inset:0;overflow-y:auto;scroll-behavior:smooth;padding:14px;display:flex;flex-direction:column;gap:7px;transition:opacity .3s}
@@ -45,6 +40,7 @@ header{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:cal
 .m.me{align-self:flex-end;background:var(--brick);color:#fff;border-bottom-right-radius:5px}
 .m.them{align-self:flex-start;background:var(--card);color:var(--ink);border-bottom-left-radius:5px;box-shadow:0 1px 0 var(--line)}
 .sys{align-self:center;font-size:.82rem;color:var(--muted);text-align:center;padding:4px 10px;animation:pop .3s var(--e)}
+.seen{align-self:flex-end;font-size:.72rem;color:var(--muted);margin:-3px 4px 0;animation:pop .28s var(--e)}
 .search{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;color:var(--muted);opacity:0;pointer-events:none;transition:opacity .35s}
 .search.on{opacity:1}
 .pulse{position:relative;width:14px;height:14px;border-radius:50%;background:var(--gold)}
@@ -62,17 +58,15 @@ input:focus{border-color:var(--gold)}
 .send{background:var(--brick);color:#fff;padding:0 20px;border-radius:24px;font-weight:700}
 input:disabled,.send:disabled{opacity:.4}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
-.seen{align-self:flex-end;font-size:.72rem;color:var(--muted);margin:-3px 4px 0;animation:pop .28s var(--e)}</style>
+</style>
 </head>
 <body>
 <section class="screen home on" id="home">
-  <div class="uni">জগন্নাথ বিশ্ববিদ্যালয়</div>
+  <div class="uni">Welcome To জগাবাবুর পাঠশালা</div>
   <h1>আমারও পরাণও যাহা চায়</h1>
-  <p class="lead">Welcome To জগাবাবুর পাঠশালা। নিজের ব্যাচের অচেনা কারো সাথে আড্ডা। নাম নেই, লগইন নেই, শুধু কথা।</p>
-  <div class="pick">তোমার ব্যাচ কোনটা?</div>
-  <div class="grid" id="grid"></div>
-  <button class="go" id="start" disabled>আড্ডা শুরু করো</button>
-  <div class="fine">তুমি শুধু নিজের ব্যাচের কারো সাথেই কানেক্ট হবে। ভদ্র থাকো, হয়রানি করলে রিপোর্টে ব্যান। চ্যাট কোথাও সেভ হয় না।</div>
+  <p class="lead">জগন্নাথের অচেনা কারো সাথে আড্ডা। নাম নেই, লগইন নেই, শুধু কথা।</p>
+  <button class="go" id="start">আড্ডা শুরু করো</button>
+  <div class="fine">Be Humble Always, Respect Each Other.<br>ভদ্র থাকো, হয়রানি করলে রিপোর্টে ব্যান। চ্যাট কোথাও সেভ হয় না।</div>
   <svg class="sky" viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <circle cx="326" cy="46" r="17" fill="#f3b63a" opacity=".92"/>
     <path fill="#7a2c1b" d="M0 170V102h40V82q20-28 40 0v20h30V90h50V76q22-30 44 0v14h46v14h40V84q18-24 36 0v20h74v66z"/>
@@ -84,10 +78,10 @@ input:disabled,.send:disabled{opacity:.4}
 
 <section class="screen chat" id="chat">
   <header>
-    <button class="back" id="back" aria-label="ফিরে যাও">←</button>
-    <div class="st"><span id="status">খোঁজা হচ্ছে…</span><small id="online"></small></div>
-    <button class="hb warn" id="report">রিপোর্ট</button>
-    <button class="hb" id="next">পরবর্তী</button>
+    <button class="back" id="back" aria-label="Back">←</button>
+    <div class="st"><span id="status">Searching…</span><small id="online"></small></div>
+    <button class="hb warn" id="report">Report</button>
+    <button class="hb" id="next">Next Stranger</button>
   </header>
   <div class="body">
     <div id="log"></div>
@@ -95,33 +89,16 @@ input:disabled,.send:disabled{opacity:.4}
   </div>
   <div id="typing"><i></i><i></i><i></i></div>
   <form id="f">
-    <input id="t" placeholder="কিছু লিখো…" maxlength="500" autocomplete="off" disabled>
-    <button class="send" id="send" disabled>পাঠাও</button>
+    <input id="t" placeholder="Type a message…" maxlength="500" autocomplete="off" disabled>
+    <button class="send" id="send" disabled>Send</button>
   </form>
 </section>
 
 <script src="/socket.io/socket.io.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 const sock = io();
-let batch = null, connected = false, counts = {}, tt;
-try { batch = +localStorage.getItem('jnu-batch') || null; } catch (e) {}
-
-for (const b of [21, 20, 19]) {
-  const c = document.createElement('button');
-  c.className = 'chip'; c.textContent = bn(b); c.dataset.b = b;
-  c.onclick = () => pick(b);
-  $('grid').appendChild(c);
-}
-function pick(b) {
-  batch = b;
-  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('sel', +c.dataset.b === b));
-  $('start').disabled = false;
-  $('start').textContent = bn(b) + 'তম ব্যাচে আড্ডা শুরু করো';
-  try { localStorage.setItem('jnu-batch', b); } catch (e) {}
-}
-if ([19, 20, 21].includes(batch)) pick(batch);
+let connected = false, counts = {}, tt, unseen = false;
 
 function add(text, cls) {
   const d = document.createElement('div');
@@ -133,16 +110,17 @@ function setInput(on) { $('t').disabled = !on; $('send').disabled = !on; if (on)
 function searching(on) {
   $('search').classList.toggle('on', on);
   $('log').style.opacity = on ? 0 : 1;
-  $('searchtxt').textContent = 'তোমার ' + bn(batch) + 'তম ব্যাচের কাউকে খোঁজা হচ্ছে…';
+  $('searchtxt').textContent = 'Looking for a JnU student…';
 }
 function online() {
-  $('online').textContent = batch ? bn(batch) + 'তম ব্যাচ · ' + bn(counts[batch] || 0) + ' জন অনলাইন' : '';
+  const n = Object.values(counts).reduce((a, b) => a + b, 0);
+  $('online').textContent = n + ' online';
 }
 function find() {
   connected = false; setInput(false);
   $('log').innerHTML = ''; $('typing').classList.remove('on');
-  $('status').textContent = 'খোঁজা হচ্ছে…';
-  searching(true); online(); sock.emit('find', batch);
+  $('status').textContent = 'Searching…';
+  searching(true); online(); sock.emit('find', 19);
 }
 
 $('start').onclick = () => { $('home').classList.remove('on'); $('chat').classList.add('on'); find(); };
@@ -151,8 +129,8 @@ $('next').onclick = find;
 $('report').onclick = () => {
   if (!connected) return;
   sock.emit('report'); connected = false; setInput(false);
-  $('status').textContent = 'রিপোর্ট হয়েছে';
-  add('রিপোর্ট জমা হয়েছে। "পরবর্তী" চেপে নতুন কারো সাথে কথা বলো।', 'sys');
+  $('status').textContent = 'Reported';
+  add('Report sent. Tap "Next Stranger" to chat with someone new.', 'sys');
 };
 $('f').onsubmit = e => {
   e.preventDefault();
@@ -170,16 +148,16 @@ sock.on('waiting', () => { connected = false; });
 sock.on('matched', () => {
   connected = true; searching(false); $('log').innerHTML = '';
   $('status').textContent = 'Your JNU Stranger';
-  add('তোমার ব্যাচের একজনের সাথে কানেক্ট হয়েছে। Say Hi!', 'sys'); setInput(true);
+  add('Welcome To জগাবাবুর পাঠশালা। Be Humble Always, Respect Each Other.', 'sys');
+  add('You are connected with a JnU student. Say hi!', 'sys'); setInput(true);
 });
-let unseen = false;
 function clearSeen() { document.querySelectorAll('.seen').forEach(e => e.remove()); }
 function showSeen() {
   clearSeen();
   const last = $('log').lastElementChild;
   if (!last || !last.classList.contains('me')) return;
   const d = document.createElement('div');
-  d.className = 'seen'; d.textContent = 'দেখেছে';
+  d.className = 'seen'; d.textContent = 'Seen';
   $('log').appendChild(d);
   $('log').scrollTop = $('log').scrollHeight;
 }
@@ -194,12 +172,12 @@ document.addEventListener('visibilitychange', () => {
 sock.on('typing', v => $('typing').classList.toggle('on', !!v));
 sock.on('ended', () => {
   connected = false; setInput(false); $('typing').classList.remove('on');
-  $('status').textContent = 'আড্ডা শেষ';
-  add('অপর পক্ষ চলে গেছে। "পরবর্তী" চাপো।', 'sys');
+  $('status').textContent = 'Chat ended';
+  add('Your stranger has left. Tap "Next Stranger".', 'sys');
 });
-sock.on('banned', () => { searching(false); $('status').textContent = 'ব্যান'; add('রিপোর্টের কারণে ১ ঘণ্টার জন্য তুমি ব্যান।', 'sys'); });
+sock.on('banned', () => { searching(false); $('status').textContent = 'Banned'; add('You are banned for 1 hour because of reports.', 'sys'); });
 sock.on('counts', c => { counts = c; online(); });
-sock.on('disconnect', () => { connected = false; setInput(false); add('কানেকশন বিচ্ছিন্ন। আবার চেষ্টা হচ্ছে…', 'sys'); });
+sock.on('disconnect', () => { connected = false; setInput(false); add('Connection lost. Reconnecting…', 'sys'); });
 sock.on('connect', () => { if ($('chat').classList.contains('on') && !connected) find(); });
 </script>
 </body>
